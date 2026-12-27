@@ -766,8 +766,8 @@ pub fn render_report_html(
         <div class=\"notice\"><strong>Conflict-of-Interest Disclosure:</strong> \
         cagebench was authored by Sarvex Jatasra (<code>sarvex@sharbh.dev</code>) and \
         Nabhilax Jatasra (<code>nabhilax@sharbh.dev</code>) at Sharbh Labs and hosted under \
-        <code>SharbhDev/cagebench</code>. It has zero submodule or runtime dependency on \
-        <code>SharbhDev/sharbh</code>, marks Sharbh <code>Unmeasured</code> in Phase 1A, and \
+        <code>Tantrh/cagebench</code>. It has zero submodule or runtime dependency on \
+        <code>Tantrh/sharbh</code>, marks Sharbh <code>Unmeasured</code> in Phase 1A, and \
         never collapses dissimilar surfaces into one scalar rank.</div>\n",
     );
 
@@ -996,7 +996,7 @@ pub fn render_sarif(receipts: &[ReceiptSummary]) -> String {
     );
     driver.insert(
         "informationUri".to_owned(),
-        JsonValue::Str("https://github.com/SharbhDev/cagebench".to_owned()),
+        JsonValue::Str("https://github.com/Tantrh/cagebench".to_owned()),
     );
     driver.insert("rules".to_owned(), JsonValue::Array(rules));
 
