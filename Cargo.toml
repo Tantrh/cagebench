@@ -8,3 +8,9 @@ repository = "https://github.com/Tantrh/cagebench"
 description = "Open-source ADE default confinement and MCP boundary benchmark"
 
 [dependencies]
+
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

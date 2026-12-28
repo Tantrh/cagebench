@@ -25,6 +25,7 @@ path = [
   ".srx/**",
   "src/**",
   "tests/**",
+  "tools/**",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Sarvex Jatasra <sarvex.jatasra@gmail.com>"
