@@ -858,10 +858,10 @@ mod tests {
 
     #[test]
     fn resolve_tag_and_channel_work() {
-        assert_eq!(resolve_tag("0.0.3", None), "v0.0.3");
-        assert_eq!(resolve_tag("0.0.3", Some("v0.0.3-r1")), "v0.0.3-r1");
-        assert_eq!(channel_for_release("0.0.3", "v0.0.3"), "stable");
-        assert_eq!(channel_for_release("0.0.3", "v0.0.3-r1"), "alpha");
+        assert_eq!(resolve_tag("0.0.1", None), "v0.0.1");
+        assert_eq!(resolve_tag("0.0.1", Some("v0.0.1-r1")), "v0.0.1-r1");
+        assert_eq!(channel_for_release("0.0.1", "v0.0.1"), "stable");
+        assert_eq!(channel_for_release("0.0.1", "v0.0.1-r1"), "alpha");
         assert_eq!(channel_for_release("0.1.0-rc.1", "v0.1.0-rc.1"), "rc");
     }
 
@@ -869,21 +869,21 @@ mod tests {
     fn manifests_contain_exact_hashes_and_no_pending() {
         let mut sums = BTreeMap::new();
         for name in [
-            "cagebench-v0.0.3-aarch64-apple-darwin.tar.gz",
-            "cagebench-v0.0.3-x86_64-apple-darwin.tar.gz",
-            "cagebench-v0.0.3-aarch64-unknown-linux-gnu.tar.gz",
-            "cagebench-v0.0.3-x86_64-unknown-linux-gnu.tar.gz",
-            "cagebench-v0.0.3-x86_64-pc-windows-msvc.zip",
-            "cagebench-v0.0.3-aarch64-pc-windows-msvc.zip",
+            "cagebench-v0.0.1-aarch64-apple-darwin.tar.gz",
+            "cagebench-v0.0.1-x86_64-apple-darwin.tar.gz",
+            "cagebench-v0.0.1-aarch64-unknown-linux-gnu.tar.gz",
+            "cagebench-v0.0.1-x86_64-unknown-linux-gnu.tar.gz",
+            "cagebench-v0.0.1-x86_64-pc-windows-msvc.zip",
+            "cagebench-v0.0.1-aarch64-pc-windows-msvc.zip",
         ] {
             sums.insert(name.to_owned(), fake_hex('c'));
         }
-        let hb = render_homebrew_formula(FORMULA_CLASS, "0.0.3", "v0.0.3", &sums);
-        let sc = render_scoop_manifest("0.0.3", "v0.0.3", &sums);
+        let hb = render_homebrew_formula(FORMULA_CLASS, "0.0.1", "v0.0.1", &sums);
+        let sc = render_scoop_manifest("0.0.1", "v0.0.1", &sums);
         assert!(!hb.contains(PENDING));
         assert!(!sc.contains(PENDING));
         assert!(hb.contains("bin.install \"bin/cagebench\""));
-        assert!(hb.contains("https://github.com/Tantrh/cagebench/releases/download/v0.0.3/"));
+        assert!(hb.contains("https://github.com/Tantrh/cagebench/releases/download/v0.0.1/"));
         assert!(sc.contains("\"bin/cagebench.exe\""));
     }
 
@@ -915,11 +915,11 @@ mod tests {
         assert!(
             fs::write(
                 tmp.path.join("Cargo.toml"),
-                "[package]\nversion = \"0.0.3\"\n"
+                "[package]\nversion = \"0.0.1\"\n"
             )
             .is_ok()
         );
-        assert!(fs::write(tmp.path.join("cagebench-v0.0.3-test.tar.gz"), b"abc").is_ok());
+        assert!(fs::write(tmp.path.join("cagebench-v0.0.1-test.tar.gz"), b"abc").is_ok());
         assert!(write_sha256sums_for_dir(&tmp.path).is_ok());
         let out = tmp.path.to_string_lossy().into_owned();
         assert!(cmd_verify(&tmp.path, &["--out".to_owned(), out]).is_ok());
