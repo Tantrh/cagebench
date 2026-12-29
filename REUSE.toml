@@ -19,6 +19,7 @@ path = [
   "SECURITY.md",
   "DISCLOSURE.md",
   "REUSE.toml",
+  "flake.nix",
   "README.md",
   ".gitignore",
   ".github/**",
