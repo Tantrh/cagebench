@@ -5,6 +5,29 @@
 
 `cagebench` measures default workspace confinement, untrusted context auto-injection, and MCP boundary controls across Agentic Development Environments (ADEs) with zero external Cargo dependencies and zero LLM token cost in Phase 1A.
 
+## Install (`0.0.1`)
+
+Pre-GA `0.0.1` binaries, manifests, and multi-arch OCI images ship on every supported channel.
+
+| Channel | Command |
+| :--- | :--- |
+| **Homebrew** | `brew tap Tantrh/tap && brew install Tantrh/tap/cagebench` |
+| **Scoop (Windows)** | `scoop bucket add sharbh https://github.com/Tantrh/scoop-bucket && scoop install sharbh/cagebench` |
+| **Verified POSIX Installer** | `curl -fsSL https://sharbh.dev/install.sh \| sh -s -- --tool cagebench` |
+| **Verified PowerShell Installer** | `iwr -useb https://sharbh.dev/install.ps1 \| iex` (pass `-Tool cagebench`) |
+| **Nix Flake** | `nix run github:Tantrh/cagebench -- --version` (or `github:Tantrh/packages#cagebench`) |
+| **WinGet, AUR, Chocolatey** | Manifests live at [Tantrh/packages](https://github.com/Tantrh/packages) |
+| **`cargo-binstall`** | `[package.metadata.binstall]` in `Cargo.toml` |
+| **OCI Container (`linux/amd64`, `arm64`)** | `docker run --rm ghcr.io/tantrh/cagebench:0.0.1 doctor --json` |
+
+Verify `SHA256SUMS.sig` with OpenSSH and `.srx/allowed_signers` (principal `sarvex@cagebench`), or verify SLSA v1 provenance:
+
+```sh
+ssh-keygen -Y verify -f .srx/allowed_signers -I sarvex@cagebench -n file -s SHA256SUMS.sig < SHA256SUMS
+gh attestation verify <archive-file> --repo Tantrh/cagebench
+gh attestation verify oci://ghcr.io/tantrh/cagebench:0.0.1 --owner Tantrh
+```
+
 ## Quickstart (Under 15 Minutes)
 
 ```sh
